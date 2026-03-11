@@ -65,12 +65,12 @@ expense_tracker/
 
 ## 🛠️ Tech Stack
 
-| Layer      | Technology                     |
-|------------|-------------------------------|
-| Frontend   | React, Vite, JSX, CSS         |
-| Backend    | Node.js, Express.js           |
-| Database   | MongoDB (via Mongoose)        |
-| Auth       | JWT (JSON Web Tokens)         |
+| Layer      | Technology                                                                                  |
+|------------|-------------------------------                                                              |
+| Frontend   | React, Vite, JSX, CSS                                                                       |
+| Backend    | Node.js, Express.js,Zod Validation                                                          |
+| Database   | MongoDB (via Mongoose)                                                                      |
+| Auth       | JWT (JSON Web Tokens)(access and refresh tokens both implementation)                        |
 
 ---
 
@@ -130,29 +130,28 @@ The app will be running at `http://localhost:5173`
 
 ## 🔑 API Endpoints
 
-### Auth Routes (`/api/auth`)
+### Auth Routes (`/auth`)
 
-| Method | Endpoint    | Description         |
-|--------|-------------|---------------------|
-| POST   | `/register` | Register a new user |
-| POST   | `/login`    | Login and get token |
+| Method | Endpoint              | Auth Required | Description                        |
+|--------|-----------------------|---------------|------------------------------------|
+| POST   | `/loginsubmit`        | ❌            | Login and receive JWT cookie       |
+| POST   | `/registersubmit`     | ❌            | Register a new user                |
+| GET    | `/refresh`            | ❌            | Refresh access token               |
+| GET    | `/logout`             | ✅            | Logout and clear token             |
+| GET    | `/verify`             | ✅            | Verify if user session is valid    |
+| POST   | `/user/setincome`     | ✅            | Set or update the user's income    |
 
-### Expense Routes (`/api/expenses`) *(Protected)*
+### Expense Routes (`/expense`)
 
-| Method | Endpoint      | Description              |
-|--------|---------------|--------------------------|
-| GET    | `/`           | Get all expenses         |
-| POST   | `/`           | Add a new expense        |
-| PUT    | `/income`     | Set/update income        |
-| DELETE | `/:id`        | Delete an expense        |
-
----
-
-## 📸 Screenshots
-
-> *(Add screenshots of your dashboard, add expense form, and transactions view here)*
+| Method | Endpoint          | Auth Required | Description                        |
+|--------|-------------------|---------------|------------------------------------|
+| POST   | `/`               | ✅            | Add a new expense                  |
+| GET    | `/`               | ✅            | Get all expenses for the user      |
+| GET    | `/statcard`       | ✅            | Get summarized stats for dashboard |
+| DELETE | `/delete/:id`     | ✅            | Delete an expense by ID            |
 
 ---
+
 
 ## 🤝 Contributing
 
@@ -160,11 +159,6 @@ Pull requests are welcome! For major changes, please open an issue first to disc
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
 
 ## 👨‍💻 Author
 
